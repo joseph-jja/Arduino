@@ -15,22 +15,21 @@
 // =================================================================================================================================
 // CONTROLLER ======================================================================================================================
 
-#define CONFIG_NAME       "FC100 Focuser"
-#define HOSTNAME           "Focuser"
-#define AP_SSID            "FC100 Focuser"         // set WiFi SSID name
-#define MDNS_NAME           "FC100.Focuser"         // set mDNS name
-#define SERIAL_RADIO        WIFI_ACCESS_POINT
+#define CONFIG_NAME         "FC100 Focuser"
+#define HOSTNAME            "Focuser"
 #define PASSWORD_DEFAULT    "FC100.Focuser"
+#define SERIAL_RADIO        WIFI_ACCESS_POINT
+
+#define AP_SSID             "FC100 Focuser"         // set WiFi SSID name
+#define MDNS_NAME           "FC100.Focuser"         // set mDNS name
 #define AP_PASSWORD         "FC100.Focuser"
 
-#define STA_AP_FALLBACK         false
+#define STA_AP_FALLBACK        false
 #define STA_ENABLED            true
-#define STA_AUTO_RECONNECT            true
-#define STA_DHCP_ENABLED          true
-#define STA_SSID           "ssid to be client"         // set WiFi SSID name
-#define SERIAL_RADIO       WIFI_STATION
-#define PASSWORD_DEFAULT    "password for focuser"  
-#define STA_PASSWORD         "ssid for ap"
+#define STA_AUTO_RECONNECT     true
+#define STA_DHCP_ENABLED       true
+#define STA_SSID               "ssid to be client"         // set WiFi SSID name
+#define STA_PASSWORD           "ssid for ap"
 
 #define FOCUSER_TEMPERATURE_PIN         2         // ESP32-S2 GPIO2 ADC1
 #define THERMISTOR1_TNOM               25         // Nominal temperature (Celsius)
