@@ -15,6 +15,9 @@
 //   :WHTxxx#           -> sets R=G=B=xxx, replies "OKWHTxxx:"
 //   :RGBxxxyyyzzz#     -> sets R, G, B (3 digits each, 000..255), replies "OKRGBxxxyyyzzz:"
 //
+// Success responses: 
+// OKOFF:  OKBRT077:  OKRED064:  OKGRN064:  OKBLU064:  OKWHT064:  OKRGB010080255:
+// 
 // Error responses:
 //   ERSHORT:  ERLEN:  ERARG:  ERCMD:  EROVF:
 
