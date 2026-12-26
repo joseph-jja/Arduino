@@ -16,10 +16,10 @@
 //   :RGBxxxyyyzzz#     -> sets R, G, B (3 digits each, 000..255), replies "OKRGBxxxyyyzzz:"
 //
 // Success responses: 
-// OKOFF:  OKBRT077:  OKRED064:  OKGRN064:  OKBLU064:  OKWHT064:  OKRGB010080255:
+// OKOFF#  OKBRT077#  OKRED064#  OKGRN064#  OKBLU064#  OKWHT064#  OKRGB010080255#
 // 
 // Error responses:
-//   ERSHORT:  ERLEN:  ERARG:  ERCMD:  EROVF:
+//   ERSHORT#  ERLEN#  ERARG#  ERCMD#  EROVF#
 
 #include <Adafruit_NeoPixel.h>
 #include <ctype.h>
@@ -59,14 +59,14 @@ static bool parse_u8_3(const char *p, uint8_t &out) {
 
 static void send_ok_u8(const char *cmd, uint8_t val) {
   char out[24];
-  snprintf(out, sizeof(out), "OK%s%03u:", cmd, (unsigned)val);
+  snprintf(out, sizeof(out), "OK%s%03u#", cmd, (unsigned)val);
   Serial.print(out);
 }
 
 static void handle_frame(const char *frame) {
   size_t n = strlen(frame);
   if (n < 3) {
-    Serial.print("ERSHORT:");
+    Serial.print("ERSHORT#");
     return;
   }
 
@@ -75,16 +75,16 @@ static void handle_frame(const char *frame) {
   size_t arg_len = n - 3;
 
   if (strcmp(cmd, "OFF") == 0) {
-    if (arg_len != 0) { Serial.print("ERLEN:"); return; }
+    if (arg_len != 0) { Serial.print("ERLEN#"); return; }
     cur_r = cur_g = cur_b = 0;
     apply_ring();
-    Serial.print("OKOFF:");
+    Serial.print("OKOFF#");
     return;
   }
 
   if (strcmp(cmd, "BRT") == 0) {
     uint8_t val = 0;
-    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG:"); return; }
+    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG#"); return; }
     global_cap = (val > MAX_BRIGHT) ? MAX_BRIGHT : val;
     apply_ring();
     send_ok_u8("BRT", global_cap);
@@ -93,7 +93,7 @@ static void handle_frame(const char *frame) {
 
   if (strcmp(cmd, "RED") == 0) {
     uint8_t val = 0;
-    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG:"); return; }
+    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG#"); return; }
     cur_r = val;
     apply_ring();
     send_ok_u8("RED", cur_r);
@@ -102,7 +102,7 @@ static void handle_frame(const char *frame) {
 
   if (strcmp(cmd, "GRN") == 0) {
     uint8_t val = 0;
-    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG:"); return; }
+    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG#"); return; }
     cur_g = val;
     apply_ring();
     send_ok_u8("GRN", cur_g);
@@ -111,7 +111,7 @@ static void handle_frame(const char *frame) {
 
   if (strcmp(cmd, "BLU") == 0) {
     uint8_t val = 0;
-    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG:"); return; }
+    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG#"); return; }
     cur_b = val;
     apply_ring();
     send_ok_u8("BLU", cur_b);
@@ -120,7 +120,7 @@ static void handle_frame(const char *frame) {
 
   if (strcmp(cmd, "WHT") == 0) {
     uint8_t val = 0;
-    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG:"); return; }
+    if (arg_len != 3 || !parse_u8_3(args, val)) { Serial.print("ERARG#"); return; }
     cur_r = cur_g = cur_b = val;
     apply_ring();
     send_ok_u8("WHT", val);
@@ -130,18 +130,18 @@ static void handle_frame(const char *frame) {
   if (strcmp(cmd, "RGB") == 0) {
     uint8_t r = 0, g = 0, b = 0;
     if (arg_len != 9 || !parse_u8_3(args, r) || !parse_u8_3(args + 3, g) || !parse_u8_3(args + 6, b)) {
-      Serial.print("ERARG:");
+      Serial.print("ERARG#");
       return;
     }
     cur_r = r; cur_g = g; cur_b = b;
     apply_ring();
     char out[32];
-    snprintf(out, sizeof(out), "OKRGB%03u%03u%03u:", (unsigned)r, (unsigned)g, (unsigned)b);
+    snprintf(out, sizeof(out), "OKRGB%03u%03u%03u#", (unsigned)r, (unsigned)g, (unsigned)b);
     Serial.print(out);
     return;
   }
 
-  Serial.print("ERCMD:");
+  Serial.print("ERCMD#");
 }
 
 void setup() {
@@ -178,7 +178,7 @@ void loop() {
     } else {
       in_frame = false;
       len = 0;
-      Serial.print("EROVF:");
+      Serial.print("EROVF#");
     }
   }
 }
